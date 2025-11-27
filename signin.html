@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicPulse Hub - SignIn</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fb;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            width: 360px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 25px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 5px;
+            font-size: 26px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+       .input-label {
+    position: relative;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.input-label input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    background: #f2f4f7;
+    font-size: 14px;
+}
+
+.input-label span {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    color: #777;
+    font-size: 14px;
+    pointer-events: none;
+    transition: 0.2s ease all;
+}
+
+/* When input is focused or has text */
+.input-label input:focus + span,
+.input-label input:not(:placeholder-shown) + span {
+    top: -10px;
+    left: 8px;
+    font-size: 12px;
+    color: #007bff;
+    background: white;
+    padding: 0 4px;
+}
+
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #007bff, #0a6ed1);
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .signup-text {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .signup-text a {
+            color: #007bff;
+        }
+
+        /* Error message styling */
+        #error {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>CivicPulse Hub</h2>
+    <p class="subtitle">Unified Smart City Feedback and Redressal System</p>
+
+    <h3>Sign In</h3>
+
+
+
+    <label class="input-label">
+  <input type="email" id="email" placeholder=" " />
+  <span>Email</span>
+</label>
+
+<label class="input-label">
+  <input type="password" id="password" placeholder=" " />
+  <span>Password</span>
+</label>
+
+    <p id="error"></p>
+
+    <button id="signinBtn">Sign In</button>
+
+    <p class="signup-text">Don't have an account? <a href="signup.html">Create one</a></p>
+</div>
+
+<script>
+document.getElementById("signinBtn").addEventListener("click", function (e) {
+    e.preventDefault();
+
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let errorMsg = document.getElementById("error");
+
+    // empty fields check
+    if (email === "" || password === "") {
+        errorMsg.style.display = "block";
+        errorMsg.innerText = "Please fill out all fields.";
+        return;
+    }
+
+    // email pattern check
+    let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!pattern.test(email)) {
+        errorMsg.style.display = "block";
+        errorMsg.innerText = "Please enter a valid email address.";
+        return;
+    }
+
+    // if OK
+    errorMsg.style.display = "none";
+    alert("Sign In Successful!");
+});
+</script>
+
+</body>
+</html>
